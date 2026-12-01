@@ -5,14 +5,15 @@ import ReactDOM from 'react-dom/client';
 import LPF from 'lpf';
 
 import Spacer from './components/Spacer';
-import DateComponent from './components/Date';
-import ClockComponent from './components/Clock';
+import TimeComponent from './components/Time';
 import GlazeWmComponent from './components/GlazeWM';
 import NetworkComponent from './components/Network';
 import MemoryComponent from './components/Memory';
 import CPUComponent from './components/CPU';
 import BatteryComponent from './components/Battery';
+import AudioComponent from './components/Audio';
 import HostComponent from './components/Host';
+import SystrayComponent from './components/Systray';
 
 const providers = zebar.createProviderGroup({
   network: { type: 'network' },
@@ -20,11 +21,15 @@ const providers = zebar.createProviderGroup({
   day: { type: 'date', formatting: 'ccc' },
   week: { type: 'date', formatting: 'WW' },
   date: { type: 'date', formatting: 'yyyy-MM-dd' },
-  clock: { type: 'date', formatting: 'TT ZZZ' },
+  clock: { type: 'date', formatting: 'TT' },
+  zone: { type: 'date', formatting: 'ZZZ' },
   battery: { type: 'battery', refreshInterval: 1000 },
   memory: { type: 'memory' },
   glazewm: { type: 'glazewm' },
   host: { type: 'host' },
+  audio: { type: 'audio' },
+  media: { type: 'media' },
+  systray: { type: 'systray' },
 });
 
 function App() {
@@ -52,7 +57,22 @@ function App() {
     });
   }, []);
 
-  const { week, day, date, clock, glazewm, network, memory, cpu, battery, host } = output;
+  const {
+    audio,
+    media,
+    week,
+    day,
+    date,
+    clock,
+    zone,
+    glazewm,
+    network,
+    memory,
+    cpu,
+    battery,
+    host,
+    systray,
+  } = output;
   const batteryTimeEstimate =
     timeEstimateSeries.reduce((a, b) => a + b, 0) / timeEstimateSeries.length;
 
@@ -63,18 +83,16 @@ function App() {
         <Spacer />
       </div>
 
-      <div className="center">
-        <DateComponent day={day} week={week} date={date} />
-        <ClockComponent clock={clock} />
+      <div className="right">
+        <Spacer />
+        <HostComponent host={host} />
         <NetworkComponent network={network} />
         <MemoryComponent memory={memory} />
         <CPUComponent cpu={cpu} />
         <BatteryComponent battery={battery} estimate={batteryTimeEstimate} />
-      </div>
-
-      <div className="right">
-        <Spacer />
-        <HostComponent host={host} />
+        <AudioComponent audio={audio} media={media} />
+        <TimeComponent day={day} week={week} date={date} clock={clock} zone={zone} />
+        {/* <SystrayComponent systray={systray}></SystrayComponent> */}
       </div>
     </>
   );

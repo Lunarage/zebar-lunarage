@@ -1,5 +1,5 @@
 :root {
-  font-size: 50vmin;
+  font-size: 42vmin;
   font-family: UbuntuMono Nerd Font;
   font-weight: bold;
   line-height: 1;
@@ -10,32 +10,63 @@
   --bgs: 100;
   --bgo: 0.75;
 
-  --rosewater: #f4dbd6;
-  --flamingo: #f0c6c6;
-  --pink: #f5bde6;
-  --mauve: #c6a0f6;
-  --red: #ed8796;
-  --maroon: #ee99a0;
-  --peach: #f5a97f;
-  --yellow: #eed49f;
-  --green: #a6da95;
-  --teal: #8bd5ca;
-  --sky: #91d7e3;
-  --sapphire: #7dc4e4;
-  --blue: #8aadf4;
-  --lavender: #b7bdf8;
-  --text: #cad3f5;
-  --subtext1: #b8c0e0;
-  --subtext0: #a5adcb;
-  --overlay2: #939ab7;
-  --overlay1: #8087a2;
-  --overlay0: #6e738d;
-  --surface2: #5b6078;
-  --surface1: #494d64;
-  --surface0: #363a4f;
-  --base: #24273a;
-  --mantle: #1e2030;
-  --crust: #181926;
+  --rosewater: #DC8A78;
+  --flamingo:  #DD7878;
+  --pink:      #EA76CB;
+  --mauve:     #8839EF;
+  --red:       #D20F39;
+  --maroon:    #E64553;
+  --peach:     #FE640B;
+  --yellow:    #DF8E1D;
+  --green:     #40A02B;
+  --teal:      #179299;
+  --sky:       #04A5E5;
+  --sapphire:  #209FB5;
+  --blue:      #1E66F5;
+  --lavender:  #7287FD;
+  --text:      #4C4F69;
+  --subtext1:  #5C5F77;
+  --subtext0:  #6C6F85;
+  --overlay2:  #7C7F93;
+  --overlay1:  #8C8FA1;
+  --overlay0:  #9CA0B0;
+  --surface2:  #ACB0BE;
+  --surface1:  #BCC0CC;
+  --surface0:  #CCD0DA;
+  --base:      #EFF1F5;
+  --mantle:    #E6E9EF;
+  --crust:     #DCE0E8;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --rosewater: #f5e0dc;
+    --flamingo:  #f2cdcd;
+    --pink:      #f5c2e7;
+    --mauve:     #cba6f7;
+    --red:       #f38ba8;
+    --maroon:    #eba0ac;
+    --peach:     #fab387;
+    --yellow:    #f9e2af;
+    --green:     #a6e3a1;
+    --teal:      #94e2d5;
+    --sky:       #89dceb;
+    --sapphire:  #74c7ec;
+    --blue:      #89b4fa;
+    --lavender:  #b4befe;
+    --text:      #cdd6f4;
+    --subtext1:  #bac2de;
+    --subtext0:  #a6adc8;
+    --overlay2:  #9399b2;
+    --overlay1:  #7f849c;
+    --overlay0:  #6c7086;
+    --surface2:  #585b70;
+    --surface1:  #45475a;
+    --surface0:  #313244;
+    --base:      #1e1e2e;
+    --mantle:    #181825;
+    --crust:     #11111b;
+  }
 }
 
 html,
@@ -47,21 +78,34 @@ body,
 
 #root {
   display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  grid-template-columns: auto 1fr;
   align-items: stretch;
   height: 100%;
   color: var(--crust);
   padding: 0;
-  background: hsl(from var(--crust) h s l / 0.5);
+  background: hsl(from var(--base) h s l);
+}
+
+/* reset button */
+button {
+  border: none;
+  margin: 0;
+  padding: 0;
+  width: auto;
+  overflow: visible;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  line-height: normal;
 }
 
 .nerd-icon {
   padding-left: 0.2em;
-  padding-right: 0.5em;
+  padding-right: 0.2em;
+  user-select: none;
 }
 
 .left,
-.center,
 .right {
   display: flex;
   align-items: center;
@@ -84,65 +128,48 @@ body,
 .widget {
   display: flex;
   align-items: center;
+  justify-content: end;
   height: 100%;
 
   border-top: var(--border-width) solid;
   border-bottom: var(--border-width) solid;
   padding: 0 1ch;
-  &.date {
+  color: hsl(from var(--widget-color) h var(--fgs) l);
+  border-color: hsl(from var(--widget-color) h var(--bgs) l);
+  &.host {
     --widget-color: var(--red);
-    color: hsl(from var(--widget-color) h var(--fgs) l);
-    border-color: hsl(from var(--widget-color) h var(--bgs) l);
-  }
-  &.clock {
-    --widget-color: var(--peach);
-    color: hsl(from var(--widget-color) h var(--fgs) l);
-    border-color: hsl(from var(--widget-color) h var(--bgs) l);
   }
   &.network {
-    --widget-color: var(--yellow);
-    color: hsl(from var(--widget-color) h var(--fgs) l);
-    border-color: hsl(from var(--widget-color) h var(--bgs) l);
+    --widget-color: var(--peach);
   }
   &.memory {
-    --widget-color: var(--green);
-    color: hsl(from var(--widget-color) h var(--fgs) l);
-    border-color: hsl(from var(--widget-color) h var(--bgs) l);
+    --widget-color: var(--yellow);
   }
   &.cpu {
-    --widget-color: var(--blue);
-    color: hsl(from var(--widget-color) h var(--fgs) l);
-    border-color: hsl(from var(--widget-color) h var(--bgs) l);
+    --widget-color: var(--yellow);
   }
   &.battery {
+    --widget-color: var(--green);
+  }
+  &.audio {
+    --widget-color: var(--blue);
+  }
+  &.time {
     --widget-color: var(--mauve);
-    color: hsl(from var(--widget-color) h var(--fgs) l);
-    border-color: hsl(from var(--widget-color) h var(--bgs) l);
   }
   &.workspaces {
     --widget-color: var(--mauve);
-    color: hsl(from var(--widget-color) h var(--fgs) l);
-    border-color: hsl(from var(--widget-color) h var(--bgs) l);
   }
   &.binding {
     --widget-color: var(--mauve);
-    color: hsl(from var(--widget-color) h var(--fgs) l);
-    border-color: hsl(from var(--widget-color) h var(--bgs) l);
   }
   &.tiling {
     --widget-color: var(--mauve);
-    color: hsl(from var(--widget-color) h var(--fgs) l);
-    border-color: hsl(from var(--widget-color) h var(--bgs) l);
   }
   &.spacer {
-    --widget-color: var(--mauve);
+    --widget-color: var(--surface1);
     color: hsl(from var(--widget-color) h var(--fgs) l);
-    border-color: hsl(from var(--widget-color) h 20 33);
-  }
-  &.host {
-    --widget-color: var(--sky);
-    color: hsl(from var(--widget-color) h var(--fgs) l);
-    border-color: hsl(from var(--widget-color) h var(--bgs) l);
+    border-color: hsl(from var(--widget-color) h s l);
   }
 }
 
@@ -153,13 +180,16 @@ body,
   padding: 0.1rem;
 
   .workspace {
+    display: flex;
+    align-items: center;
     font-weight: bold;
     background: var(--crust);
-    color: var(--text);
+    color: var(--mauve);
     border: none;
     border-radius: var(--border-radius);
     cursor: pointer;
     min-width: 3ch;
+    padding: 0 1ch;
 
     &.displayed {
       background: var(--surface0);
@@ -203,12 +233,12 @@ body,
     padding-right: 0.5rem;
     cursor: pointer;
     background: var(--crust);
-    color: var(--maroon);
+    color: var(--mauve);
     border: none;
     border-radius: var(--border-radius);
 
     &:hover {
-      background: var(--mauve);
+      background: var(--blue);
       color: var(--crust);
     }
   }
@@ -232,4 +262,3 @@ body,
   left: -8px;
   top: 3px;
 }
-

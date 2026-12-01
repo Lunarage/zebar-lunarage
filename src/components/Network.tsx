@@ -12,20 +12,20 @@ function getNetworkIcon({ defaultGateway, defaultInterface }: NetworkOutput) {
         defaultGateway === undefined ||
         defaultGateway.signalStrength === null
       ) {
-        return '󰤯';
+        return '󰤯  ';
       } else if (defaultGateway.signalStrength >= 80) {
-        return '󰤨';
+        return '󰤨  ';
       } else if (defaultGateway.signalStrength >= 65) {
-        return '󰤥';
+        return '󰤥  ';
       } else if (defaultGateway.signalStrength >= 40) {
-        return '󰤢';
+        return '󰤢  ';
       } else if (defaultGateway.signalStrength >= 25) {
-        return '󰤟';
+        return '󰤟  ';
       } else {
-        return '󰤯';
+        return '󰤯  ';
       }
     default:
-      return '󰤮';
+      return '󰤮  ';
   }
 }
 
@@ -41,7 +41,7 @@ const NetworkComponent = React.memo(function Network({
         <>
           <div className="nerd-icon">{getNetworkIcon(network)}</div>
           {network.defaultInterface?.type === 'wifi' && <span>{network.defaultGateway?.ssid}</span>}
-          <span style={{ paddingLeft: '0.5em' }}>{network.defaultInterface?.ipv4Addresses[0]}</span>
+          <span style={{ paddingLeft: '1ch' }}>{network.defaultInterface?.ipv4Addresses[0]}</span>
         </>
       )}
     </div>

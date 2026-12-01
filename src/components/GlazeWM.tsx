@@ -36,8 +36,8 @@ const GlazeWmComponent = React.memo(function GlazeWM({
       )}
       <div className="widget tiling">
         <button className="tiling-direction" onClick={() => runCommand('toggle-tiling-direction')}>
-          {tilingDirection === 'horizontal' && '󰯍'}
-          {tilingDirection === 'vertical' && '󰯎'}
+          {tilingDirection === 'horizontal' && ' 󰯍 '}
+          {tilingDirection === 'vertical' && ' 󰯎 '}
         </button>
       </div>
     </>
